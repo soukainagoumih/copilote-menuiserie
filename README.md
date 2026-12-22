@@ -7,8 +7,8 @@ Application web qui aide Bruno, menuisier, à préparer ses devis. Projet de gro
 Il faut Git, **Python 3.13** et **Node.js 20 ou plus récent**.
 
 ```
-git clone -b dev https://github.com/soukainagoumih/copilote-ateliers-michel.git
-cd copilote-ateliers-michel
+git clone -b dev https://github.com/soukainagoumih/copilote-menuiserie.git
+cd copilote-menuiserie
 ```
 
 ### Windows (PowerShell)
@@ -49,12 +49,24 @@ Sans adresse Neon, laissez `DATABASE_URL=` vide dans `.env` : une base locale es
 .venv\Scripts\python -c "import pandas, fastapi, neo4j, google.genai; print('OK')"
 ```
 
-Pour le front, lancez ces commandes puis ouvrez http://localhost:5173 :
+## Lancer le site
+
+Il faut deux terminaux, à la racine du projet.
+
+1. L'API (documentation sur http://localhost:8000/docs) :
+
+```
+.venv\Scripts\python -m uvicorn backend.api.main:app --reload
+```
+
+2. Le front, puis ouvrez http://localhost:5173 :
 
 ```
 cd frontend
 npm run dev
 ```
+
+En local, le front passe par Vite pour joindre l'API : laissez `VITE_API_URL` vide. Le site a quatre pages : tableau de bord, pré-devis, questions au référentiel et contrôle des factures. Les trois dernières utilisent Gemini : `GEMINI_API_KEY` doit être remplie dans `.env`.
 
 ## Organisation
 
@@ -116,7 +128,3 @@ Chaque message de commit commence par une étiquette :
 ### Dépendances
 
 Si vous ajoutez une bibliothèque Python, ajoutez-la aussi dans `requirements.txt` avec sa version.
-
-## Manifestos d'usage de l'IA
-
-- [Manifesto de Soukaina](MANIFESTO-soukaina.md)

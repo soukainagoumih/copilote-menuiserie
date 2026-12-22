@@ -78,6 +78,7 @@ textarea {
 
 .entete {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 2rem;
   padding: 0.75rem 1.5rem;
@@ -95,6 +96,7 @@ textarea {
 }
 .navigation {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.25rem;
 }
 .onglet {
@@ -105,8 +107,9 @@ textarea {
   border-radius: 6px;
   cursor: pointer;
   color: var(--discret);
+  text-decoration: none;
 }
-.onglet:hover:not(:disabled) {
+.onglet:hover {
   background: var(--fond);
   color: var(--texte);
 }
@@ -114,10 +117,6 @@ textarea {
   background: var(--fond);
   color: var(--accent);
   font-weight: 600;
-}
-.onglet:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
 }
 
 .contenu {
@@ -495,4 +494,310 @@ pre.notes {
   white-space: pre-wrap;
   font-size: 0.85rem;
   margin: 0.75rem 0 0;
+}
+
+/* ---------------------------------------------------------------- pastilles et tableaux communs */
+
+.pastille-ok {
+  background: var(--ok-fond);
+  color: var(--ok);
+}
+.pastille-neutre {
+  background: var(--fond);
+  color: var(--discret);
+}
+
+.tableau-defilant {
+  overflow-x: auto;
+}
+.tableau {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  margin: 0.5rem 0;
+}
+.tableau th {
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--discret);
+  border-bottom: 1px solid var(--bordure);
+  padding: 0.4rem 0.5rem;
+  white-space: nowrap;
+}
+.tableau td {
+  border-bottom: 1px solid var(--fond);
+  padding: 0.45rem 0.5rem;
+  vertical-align: top;
+}
+.tableau .nombre {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- questions */
+
+.page-etroite {
+  max-width: 860px;
+  margin: 0 auto;
+}
+.champ-question {
+  display: flex;
+  gap: 0.5rem;
+}
+.champ-question .bouton {
+  white-space: nowrap;
+}
+.question-posee {
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+}
+.texte-reponse {
+  margin-bottom: 0.75rem;
+}
+.texte-reponse p {
+  margin: 0;
+}
+.texte-reponse ul {
+  margin: 0.2rem 0;
+}
+.texte-reponse code {
+  font-size: 0.85em;
+  background: var(--fond);
+  padding: 0 0.25rem;
+  border-radius: 4px;
+}
+.reponse h3 {
+  font-size: 0.85rem;
+  color: var(--discret);
+  margin-top: 0.75rem;
+}
+.reponse .alerte {
+  margin-bottom: 0.5rem;
+}
+.reponse details {
+  margin-top: 0.75rem;
+}
+.outils {
+  font-size: 0.85rem;
+  margin-top: 0.4rem;
+}
+
+/* ---------------------------------------------------------------- factures */
+
+label.bouton {
+  display: block;
+  text-align: center;
+}
+label.bouton.desactive {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.liste-devis .element-liste:disabled {
+  cursor: wait;
+}
+.bandeau-verifier {
+  background: var(--info-fond);
+  color: var(--info);
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  margin-bottom: 1rem;
+}
+.remarque-ligne {
+  font-size: 0.8rem;
+  color: var(--attention);
+}
+.ecart-cher {
+  color: var(--bloquant);
+  font-weight: 600;
+}
+.ecart-bas {
+  color: var(--info);
+  font-weight: 600;
+}
+.apercu-facture {
+  display: block;
+  max-width: 100%;
+  margin-top: 0.75rem;
+  border: 1px solid var(--bordure);
+  border-radius: 6px;
+}
+
+/* ---------------------------------------------------------------- tableau de bord */
+
+.tuiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.tuile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin-bottom: 0;
+}
+.titre-tuile {
+  font-size: 0.85rem;
+  color: var(--discret);
+}
+.valeur-tuile {
+  font-size: 1.8rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+/* Histogramme : barres fines, coins arrondis côté données, grille discrète */
+.histo {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.5rem;
+  height: 240px;
+  margin: 1rem 0 2rem;
+}
+.histo-axe {
+  position: relative;
+  width: 3.2rem;
+}
+.histo-axe span {
+  position: absolute;
+  right: 0;
+  transform: translateY(50%);
+  font-size: 0.72rem;
+  color: var(--discret);
+  white-space: nowrap;
+}
+.histo-zone {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  border-bottom: 1px solid var(--discret);
+}
+.histo-grille {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--bordure);
+  pointer-events: none;
+}
+.histo-colonne {
+  position: relative;
+  flex: 1;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+.histo-barre {
+  position: relative;
+  width: min(70%, 32px);
+  min-height: 2px;
+  padding: 0;
+  border: none;
+  border-radius: 4px 4px 0 0;
+  background: var(--accent);
+  cursor: default;
+}
+.histo-barre:hover,
+.histo-barre:focus-visible {
+  background: var(--accent-fonce);
+  outline: none;
+}
+/* zone de survol plus large que la barre */
+.histo-barre::before {
+  content: '';
+  position: absolute;
+  inset: -6px -8px 0;
+}
+.histo-mois {
+  position: absolute;
+  bottom: -1.5rem;
+  font-size: 0.72rem;
+  color: var(--discret);
+  white-space: nowrap;
+}
+.histo-etiquette {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 2px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--texte);
+  white-space: nowrap;
+}
+.infobulle {
+  position: absolute;
+  bottom: calc(100% + 1.4rem);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  background: var(--texte);
+  color: #fff;
+  font-size: 0.8rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Barres horizontales des statuts */
+.barres-statut {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.barres-statut li {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr 8.5rem;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.88rem;
+}
+.barre-piste {
+  height: 12px;
+}
+.barre-remplie {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  background: var(--accent);
+  border-radius: 0 4px 4px 0;
+}
+.barre-valeur {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.grille-alertes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr));
+  gap: 0 1rem;
+}
+.bloc-alerte h3 {
+  font-size: 1rem;
+}
+.bloc-alerte .pastille {
+  margin-left: 0.3rem;
+}
+.bloc-alerte .tableau {
+  font-size: 0.82rem;
+}
+
+/* ---------------------------------------------------------------- état de l'API */
+
+.bandeau-api {
+  background: var(--bloquant-fond);
+  color: var(--bloquant);
+  padding: 0.5rem 1.5rem;
+  font-size: 0.9rem;
 }

@@ -3,8 +3,7 @@ import { api } from '../api.js'
 import { formatDate, formatEuros, formatTaux } from '../format.js'
 import Statut from './Statut.jsx'
 import LigneDevis from './LigneDevis.jsx'
-
-const ORDRE_ALERTES = { bloquant: 0, attention: 1, info: 2 }
+import Alertes from './Alertes.jsx'
 
 // Affiche un pré-devis. En brouillon, Bruno peut corriger les lignes puis valider.
 // Les totaux affichés après une correction sont un aperçu : l'API refait le calcul à la validation.
@@ -22,7 +21,6 @@ export default function FichePreDevis({ devis, onValide }) {
   const aChiffrer = restantes.filter((l) => l.total == null)
   const corrige = Object.keys(modifs).length > 0
   const totaux = corrige ? apercuTotaux(restantes) : devis.totaux
-  const alertes = [...devis.alertes].sort((a, b) => ORDRE_ALERTES[a.niveau] - ORDRE_ALERTES[b.niveau])
 
   function modifier(index, champ, valeur) {
     setModifs((m) => {
@@ -81,16 +79,7 @@ export default function FichePreDevis({ devis, onValide }) {
         </div>
       )}
 
-      {alertes.length > 0 && (
-        <div className="alertes">
-          {alertes.map((a) => (
-            <div key={a.message} className={`alerte alerte-${a.niveau}`}>
-              <span className="niveau">{a.niveau}</span>
-              {a.message}
-            </div>
-          ))}
-        </div>
-      )}
+      <Alertes alertes={devis.alertes} />
 
       {(devis.questions.length > 0 || devis.elements_reportes.length > 0) && (
         <div className="deux-colonnes">
