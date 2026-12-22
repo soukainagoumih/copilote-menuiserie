@@ -1,68 +1,803 @@
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  --fond: #f5f3ef;
+  --carte: #ffffff;
+  --texte: #1f2328;
+  --discret: #6b6f76;
+  --bordure: #e2ded6;
+  --accent: #8a5a2b;
+  --accent-fonce: #6e4620;
+  --bloquant: #b42318;
+  --bloquant-fond: #fdecea;
+  --attention: #9a6700;
+  --attention-fond: #fff6e0;
+  --info: #1f5fa8;
+  --info-fond: #e8f1fb;
+  --ok: #1a7f37;
+  --ok-fond: #e6f4ea;
+
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
+  color: var(--texte);
+  background: var(--fond);
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
+* {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
 }
 
+h1,
+h2,
+h3 {
+  margin: 0 0 0.4rem;
+  line-height: 1.25;
+}
 h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+  font-size: 1.5rem;
+}
+h2 {
+  font-size: 1.05rem;
+}
+h3 {
+  font-size: 1.05rem;
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
+ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  background: #fff;
+  border: 1px solid var(--bordure);
+  border-radius: 6px;
+  padding: 0.45rem 0.6rem;
+  width: 100%;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+textarea {
+  resize: vertical;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.9rem;
+}
+
+/* ---------------------------------------------------------------- mise en page */
+
+.entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--carte);
+  border-bottom: 1px solid var(--bordure);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.marque {
+  font-size: 1.1rem;
+}
+.marque strong {
+  color: var(--accent);
+}
+.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.onglet {
+  border: none;
+  background: none;
+  font: inherit;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
   cursor: pointer;
-  transition: border-color 0.25s;
+  color: var(--discret);
+  text-decoration: none;
 }
-button:hover {
-  border-color: #646cff;
+.onglet:hover {
+  background: var(--fond);
+  color: var(--texte);
 }
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+.onglet.actif {
+  background: var(--fond);
+  color: var(--accent);
+  font-weight: 600;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
+.contenu {
+  padding: 1.5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.pre-devis {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .pre-devis {
+    grid-template-columns: 1fr;
   }
-  a:hover {
-    color: #747bff;
+}
+
+/* ---------------------------------------------------------------- éléments communs */
+
+.carte {
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.discret {
+  color: var(--discret);
+  font-size: 0.9rem;
+}
+.erreur {
+  color: var(--bloquant);
+  font-size: 0.9rem;
+}
+.libelle {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--discret);
+  margin-bottom: 0.2rem;
+}
+
+.bouton {
+  font: inherit;
+  border: 1px solid var(--bordure);
+  background: var(--carte);
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+.bouton:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+.bouton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.bouton.principal {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+.bouton.principal:hover:not(:disabled) {
+  background: var(--accent-fonce);
+}
+.bouton.petit {
+  padding: 0.2rem 0.6rem;
+  font-size: 0.85rem;
+}
+.bouton.plein {
+  width: 100%;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+.statut,
+.pastille {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.statut-brouillon {
+  background: var(--attention-fond);
+  color: var(--attention);
+}
+.statut-valide {
+  background: var(--ok-fond);
+  color: var(--ok);
+}
+.pastille-bloquant {
+  background: var(--bloquant-fond);
+  color: var(--bloquant);
+}
+.pastille-attention {
+  background: var(--attention-fond);
+  color: var(--attention);
+  margin-left: 0.4rem;
+}
+
+.deux-colonnes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 0 1rem;
+}
+
+/* ---------------------------------------------------------------- liste des pré-devis */
+
+.liste-devis ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.element-liste {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.element-liste:hover {
+  border-color: var(--accent);
+}
+.element-liste.actif {
+  border-color: var(--accent);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.ligne-haut,
+.ligne-bas {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.ligne-bas {
+  font-size: 0.85rem;
+  color: var(--discret);
+}
+
+/* ---------------------------------------------------------------- nouveau pré-devis */
+
+.exemples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 1rem 0;
+}
+
+/* ---------------------------------------------------------------- fiche */
+
+.en-tete-devis {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.total-en-tete {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.3rem;
+  font-size: 1.3rem;
+}
+
+.bandeau-valide {
+  background: var(--ok-fond);
+  color: var(--ok);
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.alertes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+.alerte {
+  border-radius: 8px;
+  padding: 0.5rem 0.8rem;
+  border-left: 4px solid;
+  font-size: 0.92rem;
+}
+.alerte .niveau {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  margin-right: 0.6rem;
+}
+.alerte-bloquant {
+  background: var(--bloquant-fond);
+  border-color: var(--bloquant);
+  color: var(--bloquant);
+}
+.alerte-attention {
+  background: var(--attention-fond);
+  border-color: var(--attention);
+  color: #6b4a00;
+}
+.alerte-info {
+  background: var(--info-fond);
+  border-color: var(--info);
+  color: var(--info);
+}
+
+.titre-section {
+  margin: 1.5rem 0 0.75rem;
+}
+
+/* ---------------------------------------------------------------- ligne */
+
+.ligne-titre {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.numero {
+  font-size: 0.75rem;
+  color: var(--discret);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+blockquote {
+  margin: 0.2rem 0 0.6rem;
+  padding-left: 0.7rem;
+  border-left: 3px solid var(--bordure);
+  color: var(--discret);
+  font-style: italic;
+  font-size: 0.9rem;
+}
+.catalogue {
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+}
+
+.chiffres {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.75rem;
+  align-items: start;
+}
+@media (max-width: 700px) {
+  .chiffres {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  button {
-    background-color: #f9f9f9;
-  }
+}
+.chiffres .valeur {
+  display: block;
+  padding: 0.45rem 0;
+  font-variant-numeric: tabular-nums;
+}
+.chiffres .discret {
+  display: block;
+  font-size: 0.8rem;
+}
+.total-ligne {
+  text-align: right;
+}
+.total-ligne .valeur {
+  font-weight: 700;
+}
+
+.tva {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  background: var(--fond);
+}
+.tva-certaine .pastille {
+  background: var(--ok-fond);
+  color: var(--ok);
+}
+.tva-hypothese {
+  background: var(--attention-fond);
+  outline: 1px solid var(--attention);
+}
+.tva-hypothese .pastille {
+  background: var(--attention);
+  color: #fff;
+}
+.tva-valide_par_bruno .pastille {
+  background: var(--info-fond);
+  color: var(--info);
+}
+
+.majorations,
+.remarques {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+}
+.remarques {
+  color: var(--attention);
+}
+
+.ligne.a-completer {
+  border-color: var(--bloquant);
+  box-shadow: inset 4px 0 0 var(--bloquant);
+}
+.ligne.supprimee {
+  opacity: 0.45;
+}
+.ligne.supprimee h3 {
+  text-decoration: line-through;
+}
+
+/* ---------------------------------------------------------------- totaux et validation */
+
+.totaux dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.3rem 1rem;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.totaux dd {
+  margin: 0;
+  text-align: right;
+}
+.totaux .ttc {
+  font-weight: 700;
+  font-size: 1.1rem;
+  border-top: 1px solid var(--bordure);
+  padding-top: 0.4rem;
+}
+
+.validation {
+  border-color: var(--accent);
+}
+.champs-validation {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 1rem;
+}
+
+details summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.sources {
+  list-style: none;
+  padding: 0;
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+pre.notes {
+  white-space: pre-wrap;
+  font-size: 0.85rem;
+  margin: 0.75rem 0 0;
+}
+
+/* ---------------------------------------------------------------- pastilles et tableaux communs */
+
+.pastille-ok {
+  background: var(--ok-fond);
+  color: var(--ok);
+}
+.pastille-neutre {
+  background: var(--fond);
+  color: var(--discret);
+}
+
+.tableau-defilant {
+  overflow-x: auto;
+}
+.tableau {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  margin: 0.5rem 0;
+}
+.tableau th {
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--discret);
+  border-bottom: 1px solid var(--bordure);
+  padding: 0.4rem 0.5rem;
+  white-space: nowrap;
+}
+.tableau td {
+  border-bottom: 1px solid var(--fond);
+  padding: 0.45rem 0.5rem;
+  vertical-align: top;
+}
+.tableau .nombre {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- questions */
+
+.page-etroite {
+  max-width: 860px;
+  margin: 0 auto;
+}
+.champ-question {
+  display: flex;
+  gap: 0.5rem;
+}
+.champ-question .bouton {
+  white-space: nowrap;
+}
+.question-posee {
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+}
+.texte-reponse {
+  margin-bottom: 0.75rem;
+}
+.texte-reponse p {
+  margin: 0;
+}
+.texte-reponse ul {
+  margin: 0.2rem 0;
+}
+.texte-reponse code {
+  font-size: 0.85em;
+  background: var(--fond);
+  padding: 0 0.25rem;
+  border-radius: 4px;
+}
+.reponse h3 {
+  font-size: 0.85rem;
+  color: var(--discret);
+  margin-top: 0.75rem;
+}
+.reponse .alerte {
+  margin-bottom: 0.5rem;
+}
+.reponse details {
+  margin-top: 0.75rem;
+}
+.outils {
+  font-size: 0.85rem;
+  margin-top: 0.4rem;
+}
+
+/* ---------------------------------------------------------------- factures */
+
+label.bouton {
+  display: block;
+  text-align: center;
+}
+label.bouton.desactive {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.liste-devis .element-liste:disabled {
+  cursor: wait;
+}
+.bandeau-verifier {
+  background: var(--info-fond);
+  color: var(--info);
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  margin-bottom: 1rem;
+}
+.remarque-ligne {
+  font-size: 0.8rem;
+  color: var(--attention);
+}
+.ecart-cher {
+  color: var(--bloquant);
+  font-weight: 600;
+}
+.ecart-bas {
+  color: var(--info);
+  font-weight: 600;
+}
+.apercu-facture {
+  display: block;
+  max-width: 100%;
+  margin-top: 0.75rem;
+  border: 1px solid var(--bordure);
+  border-radius: 6px;
+}
+
+/* ---------------------------------------------------------------- tableau de bord */
+
+.tuiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.tuile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin-bottom: 0;
+}
+.titre-tuile {
+  font-size: 0.85rem;
+  color: var(--discret);
+}
+.valeur-tuile {
+  font-size: 1.8rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+/* Histogramme : barres fines, coins arrondis côté données, grille discrète */
+.histo {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.5rem;
+  height: 240px;
+  margin: 1rem 0 2rem;
+}
+.histo-axe {
+  position: relative;
+  width: 3.2rem;
+}
+.histo-axe span {
+  position: absolute;
+  right: 0;
+  transform: translateY(50%);
+  font-size: 0.72rem;
+  color: var(--discret);
+  white-space: nowrap;
+}
+.histo-zone {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  border-bottom: 1px solid var(--discret);
+}
+.histo-grille {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--bordure);
+  pointer-events: none;
+}
+.histo-colonne {
+  position: relative;
+  flex: 1;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+.histo-barre {
+  position: relative;
+  width: min(70%, 32px);
+  min-height: 2px;
+  padding: 0;
+  border: none;
+  border-radius: 4px 4px 0 0;
+  background: var(--accent);
+  cursor: default;
+}
+.histo-barre:hover,
+.histo-barre:focus-visible {
+  background: var(--accent-fonce);
+  outline: none;
+}
+/* zone de survol plus large que la barre */
+.histo-barre::before {
+  content: '';
+  position: absolute;
+  inset: -6px -8px 0;
+}
+.histo-mois {
+  position: absolute;
+  bottom: -1.5rem;
+  font-size: 0.72rem;
+  color: var(--discret);
+  white-space: nowrap;
+}
+.histo-etiquette {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 2px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--texte);
+  white-space: nowrap;
+}
+.infobulle {
+  position: absolute;
+  bottom: calc(100% + 1.4rem);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  background: var(--texte);
+  color: #fff;
+  font-size: 0.8rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Barres horizontales des statuts */
+.barres-statut {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.barres-statut li {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr 8.5rem;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.88rem;
+}
+.barre-piste {
+  height: 12px;
+}
+.barre-remplie {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  background: var(--accent);
+  border-radius: 0 4px 4px 0;
+}
+.barre-valeur {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.grille-alertes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr));
+  gap: 0 1rem;
+}
+.bloc-alerte h3 {
+  font-size: 1rem;
+}
+.bloc-alerte .pastille {
+  margin-left: 0.3rem;
+}
+.bloc-alerte .tableau {
+  font-size: 0.82rem;
+}
+
+/* ---------------------------------------------------------------- état de l'API */
+
+.bandeau-api {
+  background: var(--bloquant-fond);
+  color: var(--bloquant);
+  padding: 0.5rem 1.5rem;
+  font-size: 0.9rem;
 }
